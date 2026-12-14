@@ -5,7 +5,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Baseten",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -15,7 +15,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Clay",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -25,7 +25,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Cohere",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -35,7 +35,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Commure",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -45,7 +45,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Decagon",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -55,7 +55,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "ElevenLabs",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -65,7 +65,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Harvey",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -75,8 +75,8 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Hebbia",
-  "status": "unverified",
-  "fails": 0,
+  "status": "not found",
+  "fails": 1,
   "added": "2026-12-14"
  },
  "ashby:hightouch": {
@@ -85,7 +85,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Hightouch",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -95,7 +95,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "LangChain",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -105,7 +105,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Modal",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -115,7 +115,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Notion",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -125,7 +125,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "OpenAI",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -135,7 +135,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Perplexity",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -145,7 +145,7 @@
   "origin": "watchlist",
   "tier": "A",
   "company": "Ramp",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -155,7 +155,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Replit",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -165,7 +165,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Sierra",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -175,7 +175,7 @@
   "origin": "watchlist",
   "tier": "A",
   "company": "Snowflake",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -185,7 +185,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Writer",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -195,7 +195,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Anthropic",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -205,7 +205,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "AssemblyAI",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -215,7 +215,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Databricks",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -225,7 +225,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Glean",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -235,7 +235,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Robinhood",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -245,7 +245,7 @@
   "origin": "watchlist",
   "tier": "A",
   "company": "Roblox",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -255,7 +255,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Scale AI",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -265,8 +265,8 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Skild AI",
-  "status": "unverified",
-  "fails": 0,
+  "status": "not found",
+  "fails": 1,
   "added": "2026-12-14"
  },
  "greenhouse:stripe": {
@@ -275,7 +275,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Stripe",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -285,7 +285,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Together AI",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -295,7 +295,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Vercel",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -305,8 +305,8 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Mistral AI",
-  "status": "unverified",
-  "fails": 0,
+  "status": "not found",
+  "fails": 1,
   "added": "2026-12-14"
  },
  "lever:palantir": {
@@ -315,7 +315,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Palantir",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -325,7 +325,7 @@
   "origin": "watchlist",
   "tier": "A",
   "company": "WisdomTree",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -335,7 +335,7 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Hugging Face",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -345,7 +345,7 @@
   "origin": "watchlist",
   "tier": "A",
   "company": "Rokt",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  }
