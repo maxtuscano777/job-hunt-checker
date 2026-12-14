@@ -1,0 +1,352 @@
+{
+ "ashby:baseten": {
+  "ats": "ashby",
+  "slug": "baseten",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Baseten",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:claylabs": {
+  "ats": "ashby",
+  "slug": "claylabs",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Clay",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:cohere": {
+  "ats": "ashby",
+  "slug": "cohere",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Cohere",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:commure": {
+  "ats": "ashby",
+  "slug": "commure",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Commure",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:decagon": {
+  "ats": "ashby",
+  "slug": "decagon",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Decagon",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:elevenlabs": {
+  "ats": "ashby",
+  "slug": "elevenlabs",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "ElevenLabs",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:harvey": {
+  "ats": "ashby",
+  "slug": "harvey",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Harvey",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:hebbia": {
+  "ats": "ashby",
+  "slug": "hebbia",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Hebbia",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:hightouch": {
+  "ats": "ashby",
+  "slug": "hightouch",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Hightouch",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:langchain": {
+  "ats": "ashby",
+  "slug": "langchain",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "LangChain",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:modal": {
+  "ats": "ashby",
+  "slug": "modal",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Modal",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:notion": {
+  "ats": "ashby",
+  "slug": "notion",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Notion",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:openai": {
+  "ats": "ashby",
+  "slug": "openai",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "OpenAI",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:perplexity": {
+  "ats": "ashby",
+  "slug": "perplexity",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Perplexity",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:ramp": {
+  "ats": "ashby",
+  "slug": "ramp",
+  "origin": "watchlist",
+  "tier": "A",
+  "company": "Ramp",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:replit": {
+  "ats": "ashby",
+  "slug": "replit",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Replit",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:sierra": {
+  "ats": "ashby",
+  "slug": "sierra",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Sierra",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:snowflake": {
+  "ats": "ashby",
+  "slug": "snowflake",
+  "origin": "watchlist",
+  "tier": "A",
+  "company": "Snowflake",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "ashby:writer": {
+  "ats": "ashby",
+  "slug": "writer",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Writer",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:anthropic": {
+  "ats": "greenhouse",
+  "slug": "anthropic",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Anthropic",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:assemblyai": {
+  "ats": "greenhouse",
+  "slug": "assemblyai",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "AssemblyAI",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:databricks": {
+  "ats": "greenhouse",
+  "slug": "databricks",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Databricks",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:gleanwork": {
+  "ats": "greenhouse",
+  "slug": "gleanwork",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Glean",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:robinhood": {
+  "ats": "greenhouse",
+  "slug": "robinhood",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Robinhood",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:roblox": {
+  "ats": "greenhouse",
+  "slug": "roblox",
+  "origin": "watchlist",
+  "tier": "A",
+  "company": "Roblox",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:scaleai": {
+  "ats": "greenhouse",
+  "slug": "scaleai",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Scale AI",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:skildai": {
+  "ats": "greenhouse",
+  "slug": "skildai",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Skild AI",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:stripe": {
+  "ats": "greenhouse",
+  "slug": "stripe",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Stripe",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:togetherai": {
+  "ats": "greenhouse",
+  "slug": "togetherai",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Together AI",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "greenhouse:vercel": {
+  "ats": "greenhouse",
+  "slug": "vercel",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Vercel",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "lever:mistral": {
+  "ats": "lever",
+  "slug": "mistral",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Mistral AI",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "lever:palantir": {
+  "ats": "lever",
+  "slug": "palantir",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Palantir",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "lever:wisdomtree": {
+  "ats": "lever",
+  "slug": "wisdomtree",
+  "origin": "watchlist",
+  "tier": "A",
+  "company": "WisdomTree",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "workable:huggingface": {
+  "ats": "workable",
+  "slug": "huggingface",
+  "origin": "watchlist",
+  "tier": "B",
+  "company": "Hugging Face",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
+ "workable:rokt": {
+  "ats": "workable",
+  "slug": "rokt",
+  "origin": "watchlist",
+  "tier": "A",
+  "company": "Rokt",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ }
+}
