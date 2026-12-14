@@ -54,6 +54,13 @@ def _has(title, terms):
     return [t for t in terms if _term_regex(t).search(title)]
 
 
+def post_is_senior_only(first_line, rules):
+    """HN posts often state the level for every role on the first line, e.g. 'Sr-Staff'."""
+    fl = re.sub(r"\bsr\s*-\s*staff\b", "senior staff", first_line or "", flags=re.I)
+    return bool(_has(fl, [t for t in rules.exclude_title if t.lower() in ("senior", "sr", "sr.", "staff", "principal")])) \
+        and not _has(fl, rules.early) and not re.search(r"\ball levels\b|\bany level\b|\bjunior\b|\bnew grad", fl, re.I)
+
+
 def best_title(candidates, rules):
     """For free-form posts listing several roles: the role that matches best."""
     best = (None, None, False)
@@ -142,7 +149,8 @@ NON_US = ["canada", "toronto", "vancouver", "montreal", "ontario", "united kingd
           "buenos aires", "colombia", "bogota", "chile", "philippines", "manila", "vietnam",
           "indonesia", "malaysia", "uae", "dubai", "saudi", "egypt", "nigeria", "kenya",
           "south africa", "romania", "ukraine", "serbia", "czech", "prague", "hungary", "greece",
-          "turkey", "istanbul", "pakistan", "emea", "apac", "latam", "europe", "asia"]
+          "turkey", "istanbul", "pakistan", "emea", "apac", "latam", "europe", "european", "asia",
+          "cet", "cest", "eet", "gmt+1", "utc+1", "utc+2", "uk hours"]
 NON_US_RE = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in NON_US) + r")\b")
 STATE_ABBR_RE = re.compile(r"(?:,|\s-)\s*(" + "|".join(US_STATES) + r")\b(?!\s*[a-z])")
 COUNTRY_US = {"us", "usa", "united states", "united states of america"}

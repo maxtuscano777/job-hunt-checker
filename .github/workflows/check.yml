@@ -35,6 +35,9 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          HUNTER_API_KEY: ${{ secrets.HUNTER_API_KEY }}
+          USE_LINKEDIN: "0"     # LinkedIn blocks GitHub's servers (429)
+          USE_GOOGLE: "0"       # Google returns no data from GitHub's servers
         run: |
           ARGS=""
           if [ "${{ github.event.schedule }}" = "43 9 * * 1" ] || [ "${{ inputs.seed }}" = "true" ]; then ARGS="--seed"; fi

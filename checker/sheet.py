@@ -30,3 +30,31 @@ def append_jobs(sh, rows):
 def existing_keys(sh, keyfn):
     rows = sh.worksheet("Jobs").get("D2:E")      # Company, Title
     return {keyfn(r[0], r[1]) for r in rows if len(r) >= 2}
+
+
+BOARDS_TAB = "Boards to add"
+
+
+def _tab(sh, name, header):
+    try:
+        return sh.worksheet(name)
+    except gspread.WorksheetNotFound:
+        ws = sh.add_worksheet(name, rows=200, cols=len(header))
+        ws.append_row(header)
+        return ws
+
+
+def queue_boards(sh, boards):
+    """Mac run: hand newly found company boards to the GitHub run."""
+    if boards:
+        _tab(sh, BOARDS_TAB, ["ATS", "Board slug", "Found by"]).append_rows(
+            [[a, s, "Mac (LinkedIn/Google)"] for a, s in sorted(boards)])
+
+
+def take_queued_boards(sh):
+    """GitHub run: read and clear the boards the Mac found."""
+    ws = _tab(sh, BOARDS_TAB, ["ATS", "Board slug", "Found by"])
+    rows = [r for r in ws.get_all_values()[1:] if len(r) >= 2 and r[0] and r[1]]
+    if rows:
+        ws.batch_clear([f"A2:C{len(rows) + 1}"])
+    return [(r[0], r[1]) for r in rows]

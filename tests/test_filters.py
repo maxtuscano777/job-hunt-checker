@@ -5,9 +5,10 @@ ROWS = [
  ["Include","FDE / client-facing","forward deployed; deployed engineer; solutions engineer; customer engineer; implementation engineer; AI solutions architect; field engineer; client solutions",""],
  ["Include","Early-career flag","junior; associate; new grad; early career; entry level; graduate; university grad; I (level 1); residency",""],
  ["Include","SDE (needs early-career flag)","software engineer; software developer; full stack engineer; backend engineer; SDE; machine learning engineer; ML engineer; AI/ML engineer; MLOps engineer",""],
- ["Exclude","Seniority","senior; sr.; staff; principal; lead; manager; director; head of; II; III; IV",""],
+ ["Exclude","Seniority","senior; sr.; sr; staff; principal; lead; manager; director; head of; AVP; VP; vice president; II; III; IV",""],
  ["Exclude","Wrong track","research scientist; ML scientist; data scientist; PhD; intern; internship",""],
  ["Exclude","Contract type","C2C; corp-to-corp; 1099",""],
+ ["Exclude company","Staffing","Jobs via; Uplers; Storm2",""],
  ["Exclude (description)","Experience","5+ years; 6+ years; 7+ years; 8+ years; 10+ years",""],
 ]
 R = F.rules_from_rows(ROWS)
@@ -65,3 +66,16 @@ def test_board_discovery():
     from checker import ats
     t = "apply https://job-boards.greenhouse.io/anthropic/jobs/123 and https://jobs.ashbyhq.com/ramp/abc https://jobs.lever.co/palantir/x"
     assert ats.boards_in_text(t) == {("greenhouse","anthropic"),("ashby","ramp"),("lever","palantir")}
+
+def test_new_rules():
+    assert fam("AI/ML Engineer - Sr Associate/Consultant") is None
+    assert fam("AVP AI Software Engineer") is None
+    assert fam("MVP Builder AI Engineer") == "AI app"
+    assert F.excluded_company("Jobs via eFinancialCareers", R)
+    assert not F.excluded_company("Cohere", R)
+    a = F.dedupe_key("DMC Engineering", "Entry Level Software Engineer (Mines Spring 2027)")
+    b = F.dedupe_key("DMC Engineering ", "Entry Level Software Engineer (UIUC Spring 2027)")
+    assert a == b
+    assert F.dedupe_key("Chalk", "Forward Deployed Engineer - New Grad") != F.dedupe_key("Chalk", "Forward Deployed Engineer")
+    assert F.pretty_company("graymatter-robotics") == "Graymatter Robotics"
+    assert F.pretty_company("Cohere") == "Cohere"

@@ -52,6 +52,7 @@ def domain_search(key, domain, company, **filters):
     params.update({"domain": domain} if domain else {"company": company})
     r = requests.get(f"{API}/domain-search", params=params, timeout=30)
     if not r.ok:
+        print(f"hunter: domain-search {params.get('domain') or params.get('company')} -> {r.status_code} {r.text[:150]}")
         return [], None, None
     d = r.json().get("data") or {}
     return d.get("emails") or [], d.get("pattern"), d.get("domain")
@@ -99,7 +100,11 @@ def run(sh, min_score=8, per_run=2):
             continue
         todo.setdefault(company, {"title": title, "url": url, "rows": [], "score": score})["rows"].append(i)
     key = os.environ.get("HUNTER_API_KEY")
-    if not key or not todo:
+    if not key:
+        print("hunter: HUNTER_API_KEY not set — skipping contact lookup")
+        return
+    if not todo:
+        print(f"hunter: no jobs need a contact (score >= {min_score}, status New/Applied, no contact yet)")
         return
     now = datetime.now(NY).strftime("%Y-%m-%d")
     for company, info in sorted(todo.items(), key=lambda kv: -kv[1]["score"])[:per_run]:
@@ -107,6 +112,7 @@ def run(sh, min_score=8, per_run=2):
         if left is not None and left < 4:
             print("hunter: monthly credits used up, stopping")
             break
+        print(f"hunter: looking up {company} (credits left: {left if left is not None else 'unknown'})")
         people, pattern, domain = find_for_company(key, company, info["url"])
         note = f"Email pattern: {pattern}@{domain}" if pattern and domain else ""
         if people:

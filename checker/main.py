@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 
 from . import ats, boards as B, contacts, filters as F, hn_source, jobspy_source, notify, resolve, seed, sheet
 
-SEEN = os.path.join(os.path.dirname(__file__), "..", "data", "seen.json")
+SEEN = os.path.join(os.path.dirname(__file__), "..", "data",
+                    "seen_local.json" if os.environ.get("RUN_LOCAL") == "1" else "seen.json")
 NY = ZoneInfo("America/New_York")
 MAX_AGE_HOURS = float(os.environ.get("MAX_AGE_HOURS", 72))   # ignore postings older than this
 ALERT_SCORE = int(os.environ.get("ALERT_SCORE", 10))
@@ -50,20 +51,27 @@ def main():
     ap.add_argument("--seed", action="store_true", help="also pull boards from GitHub lists")
     ap.add_argument("--no-jobspy", action="store_true")
     ap.add_argument("--no-hn", action="store_true")
+    ap.add_argument("--local", action="store_true",
+                    help="Mac run: LinkedIn + Google only; hands new boards to GitHub via the sheet")
     args = ap.parse_args()
+    local = args.local
 
     now = datetime.now(timezone.utc)
     sh = sheet.open_sheet()
     rules = F.rules_from_rows(sheet.read_tab(sh, "Keywords")[1:])
     boards = B.load()
     tiers = watchlist_boards(sheet.read_tab(sh, "Watchlist")[1:], boards)
-    if args.seed or not boards:
-        seed.run(boards)
+    found_boards = set()                      # boards discovered this run (Mac hands these over)
+    if not local:
+        for a, slug in sheet.take_queued_boards(sh):
+            B.add(boards, a, slug, origin="mac")
+        if args.seed or not boards:
+            seed.run(boards)
 
     # 1. company boards, in parallel
     postings = []
     with ThreadPoolExecutor(max_workers=24) as pool:
-        for b, jobs, err in pool.map(fetch_board, B.active(boards)):
+        for b, jobs, err in pool.map(fetch_board, [] if local else B.active(boards)):
             if jobs is None:                       # 404: board name wrong or gone
                 b["fails"] += 1
                 b["status"] = "dead" if b["fails"] >= 3 else "not found"
@@ -76,20 +84,22 @@ def main():
                     if b.get("company"):
                         j["company"] = b["company"]
                 postings += jobs
-    print(f"boards: {len(B.active(boards))} checked, {len(postings)} postings")
+    if not local:
+        print(f"boards: {len(B.active(boards))} checked, {len(postings)} postings")
 
     # 2. broad search; any board link it reveals joins the registry
     if not args.no_jobspy:
         js = jobspy_source.run(hours_old=int(os.environ.get("JOBSPY_HOURS", 3)))
         for j in js:
             for a, slug in ats.boards_in_text(j.get("raw_urls", "")):
-                B.add(boards, a, slug, origin="discovered")
+                if B.add(boards, a, slug, origin="discovered"):
+                    found_boards.add((a, slug))
             j["tier"] = tiers.get(j["company"].lower(), "")
         postings += js
         print(f"jobspy + google: {len(js)} postings")
 
     # 3. Hacker News "Who is hiring?" (monthly thread, so posts up to 14 days old count)
-    if not args.no_hn:
+    if not args.no_hn and not local:
         hn = hn_source.run(max_age_days=int(os.environ.get("HN_MAX_AGE_DAYS", 14)))
         for j in hn:
             j["tier"] = tiers.get(j["company"].lower(), "")
@@ -114,6 +124,8 @@ def main():
             continue
         if j.get("title_candidates"):                    # HN post: pick its best-matching role
             j["title"], family, early = F.best_title(j["title_candidates"], rules)
+            if family and F.post_is_senior_only(j.get("first_line", ""), rules):
+                family = None
         else:
             family, early, why = F.classify_title(j["title"], rules)
         if not family:
@@ -146,7 +158,8 @@ def main():
             if direct:
                 j["url"] = direct
                 for a, slug in ats.boards_in_text(direct):
-                    B.add(boards, a, slug, origin="discovered")
+                    if B.add(boards, a, slug, origin="discovered"):
+                        found_boards.add((a, slug))
             elif li_desc is None:
                 note = f"Couldn't read the LinkedIn page — open it for the company link: {j['url']}"
             else:
@@ -154,7 +167,7 @@ def main():
         elif j["source"] == "JobSpy/indeed" and "indeed.com" in (j["url"] or ""):
             note = "Indeed listing — company link not given"
         elif j["source"] == "Hacker News":
-            note = f"HN post: {j['hn_url']}"
+            note = f"HN post: {j['hn_url']}" + (" — says US citizenship/clearance required" if j.get("citizenship") else "")
         if desc is None and j["source"] == "Greenhouse":
             desc = ats.greenhouse_description(*j["detail"])
         if F.too_much_experience(desc, rules):
@@ -176,12 +189,16 @@ def main():
     new_rows.sort(key=lambda r: -r[9])
     sheet.append_jobs(sh, new_rows)
     notify.email_top(alerts, ALERT_SCORE)
-    B.save(boards)
     save_seen(seen)
-    try:                                                  # 5. contacts for the best new jobs
-        contacts.run(sh, min_score=CONTACT_MIN_SCORE, per_run=CONTACTS_PER_RUN)
-    except Exception as e:
-        print(f"contacts step failed: {e}")
+    if local:
+        sheet.queue_boards(sh, found_boards)              # GitHub adds them on its next run
+        print(f"mac: handed {len(found_boards)} new boards to GitHub")
+    else:
+        B.save(boards)
+        try:                                              # 5. contacts for the best new jobs
+            contacts.run(sh, min_score=CONTACT_MIN_SCORE, per_run=CONTACTS_PER_RUN)
+        except Exception as e:
+            print(f"contacts step failed: {e}")
     print(f"added {len(new_rows)} jobs; skipped {stats}")
 
 

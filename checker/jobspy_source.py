@@ -6,6 +6,13 @@ SEARCHES = ["AI engineer", "AI application engineer", "generative AI engineer", 
             "new grad software engineer", "entry level AI engineer", "associate software engineer"]
 
 
+import os
+
+LINKEDIN = os.environ.get("USE_LINKEDIN", "1") == "1"   # off in GitHub Actions: LinkedIn blocks cloud IPs (429)
+GOOGLE = os.environ.get("USE_GOOGLE", "1") == "1"       # off in GitHub Actions: Google returns no data there
+INDEED = os.environ.get("USE_INDEED", "1") == "1"       # off on the Mac: GitHub already covers Indeed
+
+
 def run(hours_old=3):
     try:
         from jobspy import scrape_jobs
@@ -14,7 +21,9 @@ def run(hours_old=3):
         return []
     out = []
     for i, term in enumerate(SEARCHES):
-        sites = ["indeed", "linkedin"] if i < 5 else ["indeed"]
+        sites = (["indeed"] if INDEED else []) + (["linkedin"] if (i < 5 and LINKEDIN) else [])
+        if not sites:
+            continue
         try:
             df = scrape_jobs(site_name=sites, search_term=f'"{term}"', location="United States",
                              country_indeed="USA", hours_old=hours_old, results_wanted=40,
@@ -36,7 +45,8 @@ def run(hours_old=3):
                 "description": row.get("description") if isinstance(row.get("description"), str) else None,
                 "source": f"JobSpy/{row.get('site')}", "age_bound": hours_old, "raw_urls": f"{row.get('job_url')} {row.get('job_url_direct')}",
             })
-    out += google(hours_old)
+    if GOOGLE:
+        out += google(hours_old)
     return out
 
 

@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 service-account*.json
 .env
+data/seen_local.json
+.venv/
