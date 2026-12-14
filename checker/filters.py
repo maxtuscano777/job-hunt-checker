@@ -9,6 +9,7 @@ class Rules:
     include: dict = field(default_factory=dict)      # group name -> [terms]
     early: list = field(default_factory=list)          # early-career flag terms
     exclude_title: list = field(default_factory=list)
+    exclude_company: list = field(default_factory=list)
     max_years: int = 5                                  # "5+ years" in description -> excluded
 
 
@@ -28,6 +29,8 @@ def rules_from_rows(rows):
                 r.early = terms
             else:
                 r.include[group] = terms
+        elif rule == "exclude company":
+            r.exclude_company += [t.lower() for t in terms]
         elif rule == "exclude":
             r.exclude_title += terms
         elif rule.startswith("exclude") and "description" in rule:
@@ -49,6 +52,18 @@ def _term_regex(term):
 
 def _has(title, terms):
     return [t for t in terms if _term_regex(t).search(title)]
+
+
+def best_title(candidates, rules):
+    """For free-form posts listing several roles: the role that matches best."""
+    best = (None, None, False)
+    order = list(rules.include)
+    for c in candidates:
+        fam, early, _ = classify_title(c, rules)
+        if fam and (best[1] is None or [g.split(" (")[0] for g in order].index(fam) <
+                    [g.split(" (")[0] for g in order].index(best[1])):
+            best = (c.strip()[:100], fam, early)
+    return best
 
 
 def classify_title(title, rules):
@@ -74,6 +89,23 @@ def too_much_experience(description, rules):
         if rules.max_years <= n <= 20:
             return True
     return False
+
+def excluded_company(company, rules):
+    c = (company or "").lower()
+    return any(t in c for t in rules.exclude_company)
+
+
+def dedupe_key(company, title):
+    """Same company + same title (ignoring '(...)' parts like a campus or city) = one job."""
+    t = re.sub(r"\([^)]*\)", "", title or "").lower()
+    return (re.sub(r"[^a-z0-9]", "", (company or "").lower()), re.sub(r"[^a-z0-9]", "", t))
+
+
+def pretty_company(name):
+    name = (name or "").strip()
+    if name and name == name.lower() and " " not in name:      # a bare board slug
+        name = re.sub(r"[-_]+", " ", name).title()
+    return name
 
 # ---------- US location ----------
 
@@ -146,7 +178,7 @@ def location_status(locations, countries=()):
 # ---------- score ----------
 
 def score(family, early, hours_old, tier, location_state, is_remote):
-    s = {"AI app": 5, "FDE / client-facing": 5}.get(family, 3)
+    s = {"AI app": 6, "FDE / client-facing": 4}.get(family, 3)    # AI app ranked above FDE
     s += 3 if early else 0
     s += {"A": 2, "B": 1}.get(tier, 0)
     if hours_old is not None and hours_old <= 6:

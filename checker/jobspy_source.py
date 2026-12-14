@@ -1,6 +1,5 @@
 """Broad search across Indeed and LinkedIn (logged-out) for jobs posted in the last few hours.
 LinkedIn rate-limits quickly, so it gets fewer, smaller searches."""
-from datetime import datetime, timezone
 
 SEARCHES = ["AI engineer", "AI application engineer", "generative AI engineer", "LLM engineer",
             "forward deployed engineer", "AI solutions engineer", "junior software engineer",
@@ -24,8 +23,9 @@ def run(hours_old=3):
             print(f"jobspy '{term}' failed: {e}")
             continue
         for row in df.to_dict("records"):
-            posted = row.get("date_posted")
-            posted = datetime(posted.year, posted.month, posted.day, tzinfo=timezone.utc) if hasattr(posted, "year") else None
+            # LinkedIn/Indeed only give a date, but the hours_old filter guarantees the
+            # posting is at most `hours_old` hours old, so that bound is what we record.
+            posted = None
             loc = row.get("location") if isinstance(row.get("location"), str) else ""
             url = row.get("job_url_direct") if isinstance(row.get("job_url_direct"), str) else row.get("job_url")
             out.append({
@@ -34,6 +34,40 @@ def run(hours_old=3):
                 "countries": [],
                 "posted": posted, "url": url, "remote": bool(row.get("is_remote")),
                 "description": row.get("description") if isinstance(row.get("description"), str) else None,
-                "source": f"JobSpy/{row.get('site')}", "raw_urls": f"{row.get('job_url')} {row.get('job_url_direct')}",
+                "source": f"JobSpy/{row.get('site')}", "age_bound": hours_old, "raw_urls": f"{row.get('job_url')} {row.get('job_url_direct')}",
             })
+    out += google(hours_old)
+    return out
+
+
+GOOGLE_SEARCHES = ["AI engineer", "AI application developer", "generative AI engineer",
+                   "forward deployed engineer", "junior AI engineer"]
+
+
+def google(hours_old):
+    """Google Jobs collects postings from company career sites. It only filters by day,
+    so these rows are marked as up to 24h old. Google may block cloud runners; then this returns []."""
+    try:
+        from jobspy import scrape_jobs
+    except ImportError:
+        return []
+    out = []
+    for term in GOOGLE_SEARCHES:
+        try:
+            df = scrape_jobs(site_name=["google"], google_search_term=f"{term} jobs in United States since yesterday",
+                             results_wanted=30, verbose=0)
+        except Exception as e:
+            print(f"google '{term}' failed: {e}")
+            continue
+        for row in df.to_dict("records"):
+            out.append({
+                "id": f"js:google:{row.get('id') or row.get('job_url')}", "title": row.get("title") or "",
+                "company": row.get("company") or "",
+                "locations": [row.get("location") if isinstance(row.get("location"), str) else ""],
+                "countries": [], "posted": None, "url": row.get("job_url"),
+                "remote": bool(row.get("is_remote")),
+                "description": row.get("description") if isinstance(row.get("description"), str) else None,
+                "source": "Google Jobs", "age_bound": 24, "raw_urls": str(row.get("job_url")),
+            })
+    print(f"google: {len(out)} postings")
     return out

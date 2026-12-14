@@ -6,12 +6,14 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from . import ats, boards as B, filters as F, jobspy_source, notify, seed, sheet
+from . import ats, boards as B, contacts, filters as F, hn_source, jobspy_source, notify, resolve, seed, sheet
 
 SEEN = os.path.join(os.path.dirname(__file__), "..", "data", "seen.json")
 NY = ZoneInfo("America/New_York")
 MAX_AGE_HOURS = float(os.environ.get("MAX_AGE_HOURS", 72))   # ignore postings older than this
 ALERT_SCORE = int(os.environ.get("ALERT_SCORE", 10))
+CONTACT_MIN_SCORE = int(os.environ.get("CONTACT_MIN_SCORE", 9))   # only look up contacts for strong matches
+CONTACTS_PER_RUN = int(os.environ.get("CONTACTS_PER_RUN", 1))      # Hunter free plan: ~12 companies/month
 
 
 def load_seen():
@@ -47,6 +49,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", action="store_true", help="also pull boards from GitHub lists")
     ap.add_argument("--no-jobspy", action="store_true")
+    ap.add_argument("--no-hn", action="store_true")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -83,20 +86,36 @@ def main():
                 B.add(boards, a, slug, origin="discovered")
             j["tier"] = tiers.get(j["company"].lower(), "")
         postings += js
-        print(f"jobspy: {len(js)} postings")
+        print(f"jobspy + google: {len(js)} postings")
 
-    # 3. filter
+    # 3. Hacker News "Who is hiring?" (monthly thread, so posts up to 14 days old count)
+    if not args.no_hn:
+        hn = hn_source.run(max_age_days=int(os.environ.get("HN_MAX_AGE_DAYS", 14)))
+        for j in hn:
+            j["tier"] = tiers.get(j["company"].lower(), "")
+        postings += hn
+        print(f"hacker news: {len(hn)} posts")
+
+    # 4. filter
     seen, links = load_seen(), sheet.existing_links(sh)
-    new_rows, alerts, stats = [], [], {}
+    keys = sheet.existing_keys(sh, F.dedupe_key)
+    new_rows, alerts, stats, by_key = [], [], {}, {}
     for j in postings:
         if j["id"] in seen or not j.get("url") or j["url"] in links:
             continue
-        age = (now - j["posted"]).total_seconds() / 3600 if j.get("posted") else None
-        if age is not None and age > MAX_AGE_HOURS:   # old postings are skipped cheaply, not stored
+        age = (now - j["posted"]).total_seconds() / 3600 if j.get("posted") else j.get("age_bound")
+        if age is not None and age > j.get("max_age", MAX_AGE_HOURS):   # old postings are skipped cheaply, not stored
             stats["too old"] = stats.get("too old", 0) + 1
             continue
         seen[j["id"]] = now.timestamp()
-        family, early, why = F.classify_title(j["title"], rules)
+        j["company"] = F.pretty_company(j["company"])
+        if F.excluded_company(j["company"], rules):
+            stats["company"] = stats.get("company", 0) + 1
+            continue
+        if j.get("title_candidates"):                    # HN post: pick its best-matching role
+            j["title"], family, early = F.best_title(j["title_candidates"], rules)
+        else:
+            family, early, why = F.classify_title(j["title"], rules)
         if not family:
             stats["title"] = stats.get("title", 0) + 1
             continue
@@ -104,21 +123,53 @@ def main():
         if loc == "non-us":
             stats["non-US"] = stats.get("non-US", 0) + 1
             continue
-        desc = j.get("description")
+        where = "; ".join(l for l in j["locations"] if l)[:80] or "Remote"
+        if loc == "unclear":
+            where += " (check it's US)"
+        links.add(j["url"])
+        k = F.dedupe_key(j["company"], j["title"])
+        if k in keys:                                    # already in the sheet
+            stats["duplicate"] = stats.get("duplicate", 0) + 1
+            continue
+        if k in by_key:                                  # same job, another city: merge the location
+            row = by_key[k]
+            if where not in row[6]:
+                row[6] = (row[6] + "; " + where)[:120]
+            stats["duplicate"] = stats.get("duplicate", 0) + 1
+            continue
+        # company's own apply link instead of the LinkedIn page
+        note, desc = "", j.get("description")
+        if j["source"] == "JobSpy/linkedin":
+            direct, li_desc = resolve.linkedin(j["url"])
+            desc = desc or li_desc
+            note = f"Found on LinkedIn: {j['url']}"
+            if direct:
+                j["url"] = direct
+                for a, slug in ats.boards_in_text(direct):
+                    B.add(boards, a, slug, origin="discovered")
+            elif li_desc is None:
+                note = f"Couldn't read the LinkedIn page — open it for the company link: {j['url']}"
+            else:
+                note = f"LinkedIn Easy Apply only (no company link): {j['url']}"
+        elif j["source"] == "JobSpy/indeed" and "indeed.com" in (j["url"] or ""):
+            note = "Indeed listing — company link not given"
+        elif j["source"] == "Hacker News":
+            note = f"HN post: {j['hn_url']}"
         if desc is None and j["source"] == "Greenhouse":
             desc = ats.greenhouse_description(*j["detail"])
         if F.too_much_experience(desc, rules):
             stats["experience"] = stats.get("experience", 0) + 1
             continue
         sc = F.score(family, early, age, j.get("tier", ""), loc, j.get("remote"))
-        where = "; ".join(l for l in j["locations"] if l)[:80] or "Remote"
-        if loc == "unclear":
-            where += " (check it's US)"
-        links.add(j["url"])
+        contact = ", ".join(j.get("emails", []))
+        if contact:
+            contacts.add_free(sh, j["company"], j["title"], j["emails"], j["source"])
         new_rows.append([now.astimezone(NY).strftime("%Y-%m-%d %H:%M"),
                          j["posted"].astimezone(NY).strftime("%Y-%m-%d %H:%M") if j.get("posted") else "",
-                         round(age, 1) if age is not None else "", j["company"], j["title"], family,
-                         where, j["source"], j["url"], sc, "New", "", "", "", "", ""])
+                         (f"≤{age:g}" if j.get("age_bound") else round(age, 1)) if age is not None else "",
+                         j["company"], j["title"], family,
+                         where, j["source"], j["url"], sc, "New", "", contact, "", "", note])
+        by_key[k] = new_rows[-1]
         alerts.append({"score": sc, "title": j["title"], "company": j["company"], "location": where,
                        "age": round(age, 1) if age is not None else "?", "url": j["url"]})
 
@@ -127,6 +178,10 @@ def main():
     notify.email_top(alerts, ALERT_SCORE)
     B.save(boards)
     save_seen(seen)
+    try:                                                  # 5. contacts for the best new jobs
+        contacts.run(sh, min_score=CONTACT_MIN_SCORE, per_run=CONTACTS_PER_RUN)
+    except Exception as e:
+        print(f"contacts step failed: {e}")
     print(f"added {len(new_rows)} jobs; skipped {stats}")
 
 

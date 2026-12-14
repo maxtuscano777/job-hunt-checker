@@ -25,3 +25,8 @@ def existing_links(sh):
 def append_jobs(sh, rows):
     if rows:
         sh.worksheet("Jobs").append_rows(rows, value_input_option="USER_ENTERED")
+
+
+def existing_keys(sh, keyfn):
+    rows = sh.worksheet("Jobs").get("D2:E")      # Company, Title
+    return {keyfn(r[0], r[1]) for r in rows if len(r) >= 2}
