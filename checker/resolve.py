@@ -1,7 +1,9 @@
 """Turn a LinkedIn job into the company's own apply link.
 Logged-out LinkedIn job pages carry the external apply URL in <code id="applyUrl">.
 Jobs without it are LinkedIn Easy Apply only."""
+import random
 import re
+import time
 from urllib.parse import parse_qs, unquote, urlparse, urlencode, urlunparse
 import requests
 
@@ -19,11 +21,17 @@ def clean(url):
 
 def linkedin(job_url):
     """Returns (company_url or None, description text or None)."""
-    try:
-        r = requests.get(job_url, headers=UA, timeout=20)
-    except Exception:
-        return None, None
-    if not r.ok or "/jobs/view/" not in r.url:
+    r = None
+    for attempt in range(3):                       # LinkedIn answers 429 when hit too fast: slow down
+        time.sleep(random.uniform(4, 8) * (attempt + 1) ** 2)
+        try:
+            r = requests.get(job_url, headers=UA, timeout=20)
+        except Exception:
+            r = None
+            continue
+        if r.status_code != 429:
+            break
+    if r is None or not r.ok or "/jobs/view/" not in r.url:
         return None, None
     desc = DESC_RE.search(r.text)
     desc = re.sub(r"<[^>]+>", " ", desc.group(1)) if desc else None

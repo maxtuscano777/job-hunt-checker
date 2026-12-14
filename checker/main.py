@@ -109,7 +109,7 @@ def main():
     # 4. filter
     seen, links = load_seen(), sheet.existing_links(sh)
     keys = sheet.existing_keys(sh, F.dedupe_key)
-    new_rows, alerts, stats, by_key = [], [], {}, {}
+    new_rows, alerts, stats, by_key, upgrades = [], [], {}, {}, []
     for j in postings:
         if j["id"] in seen or not j.get("url") or j["url"] in links:
             continue
@@ -141,6 +141,10 @@ def main():
         links.add(j["url"])
         k = F.dedupe_key(j["company"], j["title"])
         if k in keys:                                    # already in the sheet
+            row, old_link = keys[k]
+            if F.is_aggregator_link(old_link) and not F.is_aggregator_link(j["url"]):
+                upgrades.append((row, j["source"], j["url"]))   # better link for the same job
+                keys[k] = (row, j["url"])
             stats["duplicate"] = stats.get("duplicate", 0) + 1
             continue
         if k in by_key:                                  # same job, another city: merge the location
@@ -187,7 +191,14 @@ def main():
                        "age": round(age, 1) if age is not None else "?", "url": j["url"]})
 
     new_rows.sort(key=lambda r: -r[9])
+    sheet.upgrade_links(sh, upgrades)
     sheet.append_jobs(sh, new_rows)
+    if not local:
+        removed = sheet.remove_duplicates(sh, F.dedupe_key)   # safety net for Mac/GitHub overlap
+        if removed:
+            print(f"removed {removed} duplicate rows")
+    if upgrades:
+        print(f"upgraded {len(upgrades)} rows to the company's own link")
     notify.email_top(alerts, ALERT_SCORE)
     save_seen(seen)
     if local:

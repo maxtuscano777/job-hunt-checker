@@ -28,8 +28,49 @@ def append_jobs(sh, rows):
 
 
 def existing_keys(sh, keyfn):
-    rows = sh.worksheet("Jobs").get("D2:E")      # Company, Title
-    return {keyfn(r[0], r[1]) for r in rows if len(r) >= 2}
+    """key -> (row number, job link) for every job already in the sheet."""
+    rows = sh.worksheet("Jobs").get("D2:I")      # Company .. Job link
+    out = {}
+    for i, r in enumerate(rows, start=2):
+        if len(r) >= 2 and r[0]:
+            out.setdefault(keyfn(r[0], r[1]), (i, r[5] if len(r) > 5 else ""))
+    return out
+
+
+def upgrade_links(sh, upgrades):
+    """Replace a LinkedIn/Indeed link with the company's own link on an existing row."""
+    if upgrades:
+        sh.worksheet("Jobs").batch_update(
+            [{"range": f"H{row}:I{row}", "values": [[src, url]]} for row, src, url in upgrades])
+
+
+def remove_duplicates(sh, keyfn):
+    """Safety net: if two rows are the same job, keep the first and merge the other's
+    location into it. Only deletes a duplicate you haven't touched (Status 'New',
+    and no Applied at / Contact / Outreach / Follow-up)."""
+    ws = sh.worksheet("Jobs")
+    rows = ws.get_all_values()
+    first, delete, merges = {}, [], {}
+    for i, r in enumerate(rows[1:], start=2):
+        r = r + [""] * (16 - len(r))
+        if not r[3]:
+            continue
+        k = keyfn(r[3], r[4])
+        if k not in first:
+            first[k] = i
+            continue
+        untouched = r[10] in ("New", "") and not any(r[c].strip() for c in (11, 12, 13, 14))
+        if untouched:
+            delete.append(i)
+            keep = first[k]
+            loc = merges.get(keep, rows[keep - 1][6] if len(rows[keep - 1]) > 6 else "")
+            if r[6] and r[6] not in loc:
+                merges[keep] = (loc + "; " + r[6]).strip("; ")[:120]
+    if merges:
+        ws.batch_update([{"range": f"G{k}", "values": [[v]]} for k, v in merges.items()])
+    for i in sorted(delete, reverse=True):
+        ws.delete_rows(i)
+    return len(delete)
 
 
 BOARDS_TAB = "Boards to add"

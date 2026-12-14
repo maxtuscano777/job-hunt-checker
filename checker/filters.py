@@ -44,6 +44,8 @@ def _term_regex(term):
     t = term.strip()
     if t.lower().startswith("i (level"):            # "Software Engineer I"
         return re.compile(r"\bI\b(?![./-])")
+    if t.isdigit():                                    # level numbers: "AI Engineer 5", not "GPT-4"/"Web3"
+        return re.compile(r"(?<![\w\-.])" + t + r"(?![\w.+%])")
     if t in ("II", "III", "IV"):                      # case-sensitive level marks
         return re.compile(r"(?<![A-Za-z])" + t + r"(?![A-Za-z])")
     esc = re.escape(t.lower()).replace(r"\ ", r"[\s\-]+")
@@ -102,10 +104,29 @@ def excluded_company(company, rules):
     return any(t in c for t in rules.exclude_company)
 
 
+COMPANY_NOISE = r"\b(inc|llc|l\.l\.c|ltd|limited|corp|corporation|co|company|plc|gmbh|the)\b\.?"
+TITLE_NOISE = r"\b(full[\s-]?time|fulltime|fte|part[\s-]?time|remote|hybrid|on[\s-]?site|in[\s-]?office|contract|w2|permanent|urgent|hiring|now)\b"
+
+
 def dedupe_key(company, title):
-    """Same company + same title (ignoring '(...)' parts like a campus or city) = one job."""
-    t = re.sub(r"\([^)]*\)", "", title or "").lower()
-    return (re.sub(r"[^a-z0-9]", "", (company or "").lower()), re.sub(r"[^a-z0-9]", "", t))
+    """One key per real job, so the same job never gets two rows.
+    Ignores: 'Inc/LLC', ' - Campus Recruiting' style suffixes on the company, anything in
+    parentheses, text after ' : ' or ' | ' (usually location or job type), and words like
+    'Full-time', 'Remote', 'Hybrid', 'FTE'."""
+    c = re.split(r"\s+[-|:–—]\s+|:", (company or "").lower())[0]
+    c = re.sub(COMPANY_NOISE, " ", c)
+    t = (title or "").lower()
+    t = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", t)
+    t = re.split(r"\s+[:|]\s+|\s+[:|]|[:|]\s+", t)[0]
+    t = re.sub(TITLE_NOISE, " ", t)
+    return (re.sub(r"[^a-z0-9]", "", c), re.sub(r"[^a-z0-9]", "", t))
+
+
+AGGREGATOR_HOSTS = ("linkedin.com", "indeed.com", "ziprecruiter.com", "glassdoor.com", "news.ycombinator.com")
+
+
+def is_aggregator_link(url):
+    return any(h in (url or "").lower() for h in AGGREGATOR_HOSTS)
 
 
 def pretty_company(name):

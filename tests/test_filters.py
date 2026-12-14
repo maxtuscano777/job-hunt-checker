@@ -5,7 +5,7 @@ ROWS = [
  ["Include","FDE / client-facing","forward deployed; deployed engineer; solutions engineer; customer engineer; implementation engineer; AI solutions architect; field engineer; client solutions",""],
  ["Include","Early-career flag","junior; associate; new grad; early career; entry level; graduate; university grad; I (level 1); residency",""],
  ["Include","SDE (needs early-career flag)","software engineer; software developer; full stack engineer; backend engineer; SDE; machine learning engineer; ML engineer; AI/ML engineer; MLOps engineer",""],
- ["Exclude","Seniority","senior; sr.; sr; staff; principal; lead; manager; director; head of; AVP; VP; vice president; II; III; IV",""],
+ ["Exclude","Seniority","senior; sr.; sr; staff; principal; lead; manager; director; head of; AVP; VP; vice president; II; III; IV; 3; 4; 5; 6",""],
  ["Exclude","Wrong track","research scientist; ML scientist; data scientist; PhD; intern; internship",""],
  ["Exclude","Contract type","C2C; corp-to-corp; 1099",""],
  ["Exclude company","Staffing","Jobs via; Uplers; Storm2",""],
@@ -79,3 +79,22 @@ def test_new_rules():
     assert F.dedupe_key("Chalk", "Forward Deployed Engineer - New Grad") != F.dedupe_key("Chalk", "Forward Deployed Engineer")
     assert F.pretty_company("graymatter-robotics") == "Graymatter Robotics"
     assert F.pretty_company("Cohere") == "Cohere"
+
+def test_level_numbers():
+    assert fam("AI Engineer 5 (MLX, Agentic AI)") is None
+    assert fam("GPT-4 AI Engineer") == "AI app"
+    assert fam("Web3 AI Engineer") == "AI app"
+    assert fam("Software Engineer, New Grad 2027") == "SDE"
+
+def test_dedupe_key_variants():
+    k = F.dedupe_key
+    assert k("DMC Engineering - Campus Recruiting ", "Entry Level Software Engineer (Mines Spring 2027)") == \
+           k("DMC Engineering", "Entry Level Software Engineer (UIUC Spring 2027)")
+    assert k("BeaconFire Inc.", "Fulltime Junior AI Engineer") == k("BeaconFire", "Junior AI Engineer")
+    assert k("AceStack", "GenAI / Agentic AI Engineer :  Jersey City, NJ (Hybrid) : FTE") == \
+           k("AceStack LLC", "GenAI / Agentic AI Engineer")
+    assert k("OpenAI", "Applied AI Engineer, Plugins") == k("OpenAI", "Applied AI Engineer, Plugins (Remote)")
+    assert k("Chalk", "Forward Deployed Engineer - New Grad") != k("Chalk", "Forward Deployed Engineer")
+    assert k("Nebius", "Forward Deployed Engineer") != k("Monday.Com", "Forward Deployed Engineer")
+    assert F.is_aggregator_link("https://www.linkedin.com/jobs/view/1")
+    assert not F.is_aggregator_link("https://jobs.ashbyhq.com/openai/1")

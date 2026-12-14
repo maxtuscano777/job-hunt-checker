@@ -7,9 +7,10 @@ SEARCHES = ["AI engineer", "AI application engineer", "generative AI engineer", 
 
 
 import os
+import time
 
 LINKEDIN = os.environ.get("USE_LINKEDIN", "1") == "1"   # off in GitHub Actions: LinkedIn blocks cloud IPs (429)
-GOOGLE = os.environ.get("USE_GOOGLE", "1") == "1"       # off in GitHub Actions: Google returns no data there
+GOOGLE = os.environ.get("USE_GOOGLE", "0") == "1"       # off: JobSpy's Google search returns no data (Dec 2026)
 INDEED = os.environ.get("USE_INDEED", "1") == "1"       # off on the Mac: GitHub already covers Indeed
 
 
@@ -26,11 +27,15 @@ def run(hours_old=3):
             continue
         try:
             df = scrape_jobs(site_name=sites, search_term=f'"{term}"', location="United States",
-                             country_indeed="USA", hours_old=hours_old, results_wanted=40,
+                             country_indeed="USA", hours_old=hours_old,
+                             results_wanted=40 if INDEED else 25,   # LinkedIn: 1 page, it blocks page 2
                              linkedin_fetch_description=False, verbose=0)
         except Exception as e:  # one failed search shouldn't stop the run
             print(f"jobspy '{term}' failed: {e}")
             continue
+        finally:
+            if "linkedin" in sites:
+                time.sleep(20)                     # spacing between LinkedIn searches
         for row in df.to_dict("records"):
             # LinkedIn/Indeed only give a date, but the hours_old filter guarantees the
             # posting is at most `hours_old` hours old, so that bound is what we record.

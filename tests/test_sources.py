@@ -65,3 +65,30 @@ def test_hn_cleanup_and_filters():
     assert F.location_status(["REMOTE (2h CET overlap)"]) == "non-us"
     assert F.post_is_senior_only("Somana | EE, Robotics, FDE, & Security Eng's | Sr-Staff | ONSITE (NYC+SF)", R)
     assert not F.post_is_senior_only("Relativity | Software Engineers (I, II, Senior, Staff) | Long Beach", R)
+
+
+class FakeWS:
+    def __init__(self, rows): self.rows, self.updates, self.deleted = rows, [], []
+    def get_all_values(self): return self.rows
+    def batch_update(self, u): self.updates += u
+    def delete_rows(self, i): self.deleted.append(i)
+
+
+class FakeSheet:
+    def __init__(self, ws): self.ws = ws
+    def worksheet(self, name): return self.ws
+
+
+def test_remove_duplicates_keeps_your_work():
+    from checker import sheet
+    H = ["h"] * 16
+    def row(company, title, loc, status="New", applied=""):
+        r = [""] * 16; r[3], r[4], r[6], r[10], r[11] = company, title, loc, status, applied; return r
+    ws = FakeWS([H,
+                 row("Chalk", "Forward Deployed Engineer - New Grad", "New York"),
+                 row("Chalk Inc.", "Forward Deployed Engineer - New Grad (SF)", "San Francisco"),   # dup -> delete
+                 row("Provectus", "Junior AI Engineer", "NY"),
+                 row("Provectus", "Junior AI Engineer", "NJ", status="Applied", applied="2026-12-14")])  # yours -> keep
+    n = sheet.remove_duplicates(FakeSheet(ws), F.dedupe_key)
+    assert n == 1 and ws.deleted == [3]
+    assert {"range": "G2", "values": [["New York; San Francisco"]]} in ws.updates
