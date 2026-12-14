@@ -1,4 +1,14 @@
 {
+ "ashby:Distyl": {
+  "ats": "ashby",
+  "slug": "Distyl",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-14"
+ },
  "ashby:baseten": {
   "ats": "ashby",
   "slug": "baseten",
@@ -76,7 +86,7 @@
   "tier": "B",
   "company": "Hebbia",
   "status": "not found",
-  "fails": 1,
+  "fails": 2,
   "added": "2026-12-14"
  },
  "ashby:hightouch": {
@@ -266,7 +276,7 @@
   "tier": "B",
   "company": "Skild AI",
   "status": "not found",
-  "fails": 1,
+  "fails": 2,
   "added": "2026-12-14"
  },
  "greenhouse:stripe": {
@@ -306,7 +316,7 @@
   "tier": "B",
   "company": "Mistral AI",
   "status": "not found",
-  "fails": 1,
+  "fails": 2,
   "added": "2026-12-14"
  },
  "lever:palantir": {
