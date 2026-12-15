@@ -5,7 +5,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
  },
@@ -69,6 +69,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:graymatter-robotics": {
+  "ats": "ashby",
+  "slug": "graymatter-robotics",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-15"
+ },
  "ashby:harvey": {
   "ats": "ashby",
   "slug": "harvey",
@@ -85,8 +95,8 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Hebbia",
-  "status": "not found",
-  "fails": 2,
+  "status": "dead",
+  "fails": 3,
   "added": "2026-12-14"
  },
  "ashby:hightouch": {
@@ -275,8 +285,8 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Skild AI",
-  "status": "not found",
-  "fails": 2,
+  "status": "dead",
+  "fails": 3,
   "added": "2026-12-14"
  },
  "greenhouse:stripe": {
@@ -315,8 +325,8 @@
   "origin": "watchlist",
   "tier": "B",
   "company": "Mistral AI",
-  "status": "not found",
-  "fails": 2,
+  "status": "dead",
+  "fails": 3,
   "added": "2026-12-14"
  },
  "lever:palantir": {
