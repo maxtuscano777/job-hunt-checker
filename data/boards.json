@@ -1,4 +1,14 @@
 {
+ "ashby:Cheiron": {
+  "ats": "ashby",
+  "slug": "Cheiron",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-16"
+ },
  "ashby:Distyl": {
   "ats": "ashby",
   "slug": "Distyl",
@@ -8,6 +18,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
+ },
+ "ashby:aevius": {
+  "ats": "ashby",
+  "slug": "aevius",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-16"
  },
  "ashby:baseten": {
   "ats": "ashby",
@@ -75,7 +95,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-15"
  },
