@@ -5,7 +5,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-16"
  },
@@ -22,6 +22,16 @@
  "ashby:aevius": {
   "ats": "ashby",
   "slug": "aevius",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-16"
+ },
+ "ashby:armadin": {
+  "ats": "ashby",
+  "slug": "armadin",
   "origin": "discovered",
   "tier": "",
   "company": "",
