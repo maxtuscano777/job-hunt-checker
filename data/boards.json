@@ -239,6 +239,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:verticallabs": {
+  "ats": "ashby",
+  "slug": "verticallabs",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-17"
+ },
  "ashby:writer": {
   "ats": "ashby",
   "slug": "writer",
