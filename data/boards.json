@@ -159,6 +159,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:norm": {
+  "ats": "ashby",
+  "slug": "norm",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-17"
+ },
  "ashby:notion": {
   "ats": "ashby",
   "slug": "notion",
