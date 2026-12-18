@@ -99,6 +99,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:ellipsis-health": {
+  "ats": "ashby",
+  "slug": "ellipsis-health",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-18"
+ },
  "ashby:graymatter-robotics": {
   "ats": "ashby",
   "slug": "graymatter-robotics",
@@ -238,6 +248,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
+ },
+ "ashby:valdera": {
+  "ats": "ashby",
+  "slug": "valdera",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-18"
  },
  "ashby:verticallabs": {
   "ats": "ashby",
