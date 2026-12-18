@@ -195,7 +195,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-18"
  },
@@ -329,6 +329,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "greenhouse:mattermost": {
+  "ats": "greenhouse",
+  "slug": "mattermost",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-18"
+ },
  "greenhouse:robinhood": {
   "ats": "greenhouse",
   "slug": "robinhood",
@@ -405,7 +415,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-18"
  },
@@ -435,7 +445,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-18"
  },
