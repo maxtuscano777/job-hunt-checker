@@ -189,6 +189,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:onebrief": {
+  "ats": "ashby",
+  "slug": "onebrief",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-18"
+ },
  "ashby:openai": {
   "ats": "ashby",
   "slug": "openai",
@@ -389,6 +399,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "lever:ion": {
+  "ats": "lever",
+  "slug": "ion",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-18"
+ },
  "lever:mistral": {
   "ats": "lever",
   "slug": "mistral",
@@ -408,6 +428,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-14"
+ },
+ "lever:tildei": {
+  "ats": "lever",
+  "slug": "tildei",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-18"
  },
  "lever:wisdomtree": {
   "ats": "lever",
