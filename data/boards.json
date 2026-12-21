@@ -169,6 +169,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:mercor": {
+  "ats": "ashby",
+  "slug": "mercor",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-21"
+ },
  "ashby:modal": {
   "ats": "ashby",
   "slug": "modal",
