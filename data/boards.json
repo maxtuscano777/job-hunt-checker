@@ -39,6 +39,16 @@
   "fails": 0,
   "added": "2026-12-16"
  },
+ "ashby:Clera": {
+  "ats": "ashby",
+  "slug": "Clera",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-22"
+ },
  "ashby:Crusoe": {
   "ats": "ashby",
   "slug": "Crusoe",
