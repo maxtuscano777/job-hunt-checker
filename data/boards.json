@@ -45,7 +45,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-22"
  },
@@ -2818,6 +2818,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "lever:agile-defense": {
+  "ats": "lever",
+  "slug": "agile-defense",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-23"
  },
  "lever:bis": {
   "ats": "lever",
