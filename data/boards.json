@@ -549,6 +549,16 @@
   "fails": 0,
   "added": "2026-12-18"
  },
+ "ashby:euclid": {
+  "ats": "ashby",
+  "slug": "euclid",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-24"
+ },
  "ashby:exa": {
   "ats": "ashby",
   "slug": "exa",
@@ -1145,7 +1155,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-24"
  },
@@ -3168,6 +3178,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "lever:upscale-ai": {
+  "ats": "lever",
+  "slug": "upscale-ai",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-24"
  },
  "lever:veeva": {
   "ats": "lever",
