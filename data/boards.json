@@ -1139,6 +1139,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:render": {
+  "ats": "ashby",
+  "slug": "render",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-24"
+ },
  "ashby:replit": {
   "ats": "ashby",
   "slug": "replit",
@@ -2295,7 +2305,7 @@
   "origin": "discovered",
   "tier": "",
   "company": "",
-  "status": "unverified",
+  "status": "ok",
   "fails": 0,
   "added": "2026-12-23"
  },
