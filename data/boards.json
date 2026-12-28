@@ -1,4 +1,14 @@
 {
+ "ashby:Abridge": {
+  "ats": "ashby",
+  "slug": "Abridge",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:AfterQuery": {
   "ats": "ashby",
   "slug": "AfterQuery",
@@ -119,6 +129,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:Relling": {
+  "ats": "ashby",
+  "slug": "Relling",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:ServiceTitan": {
   "ats": "ashby",
   "slug": "ServiceTitan",
@@ -138,6 +158,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "ashby:Skyband%20Systems": {
+  "ats": "ashby",
+  "slug": "Skyband%20Systems",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "ashby:StandInsurance": {
   "ats": "ashby",
@@ -389,6 +419,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:centerfield": {
+  "ats": "ashby",
+  "slug": "centerfield",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:cerebras": {
   "ats": "ashby",
   "slug": "cerebras",
@@ -509,6 +549,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:cypherpunk": {
+  "ats": "ashby",
+  "slug": "cypherpunk",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:cyvl": {
   "ats": "ashby",
   "slug": "cyvl",
@@ -548,6 +598,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-18"
+ },
+ "ashby:engramme": {
+  "ats": "ashby",
+  "slug": "engramme",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "ashby:euclid": {
   "ats": "ashby",
@@ -739,6 +799,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:ibotta": {
+  "ats": "ashby",
+  "slug": "ibotta",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:icon": {
   "ats": "ashby",
   "slug": "icon",
@@ -889,6 +959,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:newtson": {
+  "ats": "ashby",
+  "slug": "newtson",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:nexus-cognitive": {
   "ats": "ashby",
   "slug": "nexus-cognitive",
@@ -929,6 +1009,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "ashby:nubank": {
+  "ats": "ashby",
+  "slug": "nubank",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:old-mission-capital": {
   "ats": "ashby",
   "slug": "old-mission-capital",
@@ -968,6 +1058,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "ashby:overviewenergy": {
+  "ats": "ashby",
+  "slug": "overviewenergy",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "ashby:pangramlabs": {
   "ats": "ashby",
@@ -1058,6 +1158,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "ashby:powertown": {
+  "ats": "ashby",
+  "slug": "powertown",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "ashby:pylon-labs": {
   "ats": "ashby",
@@ -1429,6 +1539,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "ashby:weave": {
+  "ats": "ashby",
+  "slug": "weave",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "ashby:webai": {
   "ats": "ashby",
   "slug": "webai",
@@ -1438,6 +1558,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "ashby:winklevosscapital": {
+  "ats": "ashby",
+  "slug": "winklevosscapital",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "ashby:writer": {
   "ats": "ashby",
@@ -1559,6 +1689,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:atoms": {
+  "ats": "greenhouse",
+  "slug": "atoms",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:attainpartners": {
   "ats": "greenhouse",
   "slug": "attainpartners",
@@ -1629,6 +1769,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:clear": {
+  "ats": "greenhouse",
+  "slug": "clear",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:cloudflare": {
   "ats": "greenhouse",
   "slug": "cloudflare",
@@ -1638,6 +1788,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "greenhouse:cognitiv": {
+  "ats": "greenhouse",
+  "slug": "cognitiv",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "greenhouse:courierhealth": {
   "ats": "greenhouse",
@@ -1739,6 +1899,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:engelhart": {
+  "ats": "greenhouse",
+  "slug": "engelhart",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:eulerity": {
   "ats": "greenhouse",
   "slug": "eulerity",
@@ -1748,6 +1918,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "greenhouse:everlaw": {
+  "ats": "greenhouse",
+  "slug": "everlaw",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "greenhouse:figma": {
   "ats": "greenhouse",
@@ -1939,6 +2119,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:hearst": {
+  "ats": "greenhouse",
+  "slug": "hearst",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:heartflowinc": {
   "ats": "greenhouse",
   "slug": "heartflowinc",
@@ -1948,6 +2138,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "greenhouse:hivefinancialsystems": {
+  "ats": "greenhouse",
+  "slug": "hivefinancialsystems",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "greenhouse:hpiq": {
   "ats": "greenhouse",
@@ -2029,6 +2229,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:integra": {
+  "ats": "greenhouse",
+  "slug": "integra",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:internrecruiting": {
   "ats": "greenhouse",
   "slug": "internrecruiting",
@@ -2078,6 +2288,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "greenhouse:kodiak": {
+  "ats": "greenhouse",
+  "slug": "kodiak",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "greenhouse:krollbondratingagency": {
   "ats": "greenhouse",
@@ -2208,6 +2428,26 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "greenhouse:novabiomedical": {
+  "ats": "greenhouse",
+  "slug": "novabiomedical",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
+ "greenhouse:oceanx": {
+  "ats": "greenhouse",
+  "slug": "oceanx",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "greenhouse:opensesame": {
   "ats": "greenhouse",
@@ -2529,6 +2769,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:sitimecorporation": {
+  "ats": "greenhouse",
+  "slug": "sitimecorporation",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:skildai": {
   "ats": "greenhouse",
   "slug": "skildai",
@@ -2749,6 +2999,16 @@
   "fails": 0,
   "added": "2026-12-21"
  },
+ "greenhouse:usafacts": {
+  "ats": "greenhouse",
+  "slug": "usafacts",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
+ },
  "greenhouse:vardaspace": {
   "ats": "greenhouse",
   "slug": "vardaspace",
@@ -2788,6 +3048,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "greenhouse:voloridgeinvestmentmanagement": {
+  "ats": "greenhouse",
+  "slug": "voloridgeinvestmentmanagement",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "greenhouse:voyagertechnologiesinc": {
   "ats": "greenhouse",
@@ -2988,6 +3258,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "lever:futo-org": {
+  "ats": "lever",
+  "slug": "futo-org",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "lever:gauntlet": {
   "ats": "lever",
@@ -3238,6 +3518,16 @@
   "status": "ok",
   "fails": 0,
   "added": "2026-12-21"
+ },
+ "workable:altrenai": {
+  "ats": "workable",
+  "slug": "altrenai",
+  "origin": "github-list",
+  "tier": "",
+  "company": "",
+  "status": "ok",
+  "fails": 0,
+  "added": "2026-12-28"
  },
  "workable:arondite": {
   "ats": "workable",
