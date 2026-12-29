@@ -3369,6 +3369,16 @@
   "fails": 0,
   "added": "2026-12-14"
  },
+ "lever:pingwind": {
+  "ats": "lever",
+  "slug": "pingwind",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-29"
+ },
  "lever:pivotal": {
   "ats": "lever",
   "slug": "pivotal",
