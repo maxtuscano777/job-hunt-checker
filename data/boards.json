@@ -59,6 +59,16 @@
   "fails": 0,
   "added": "2026-12-22"
  },
+ "ashby:Commure": {
+  "ats": "ashby",
+  "slug": "Commure",
+  "origin": "discovered",
+  "tier": "",
+  "company": "",
+  "status": "unverified",
+  "fails": 0,
+  "added": "2026-12-30"
+ },
  "ashby:Crusoe": {
   "ats": "ashby",
   "slug": "Crusoe",
